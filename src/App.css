@@ -1,38 +1,274 @@
-.App {
+/* Student Profile Form */
+.app-container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: #e6f0ff;
+}
+
+.form-title {
   text-align: center;
+  margin-bottom: 25px;
+  position: relative;
+  padding-bottom: 10px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.form-title::after {
+  content: "";
+  width: 20%;
+  height: 2px;
+  background-color: #007bff;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.main-layout {
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 40px;
+}
+
+/* Common Card Style */
+.card {
+  background: #cde0fb;
+  border: 1px solid blue;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile-form {
+  width: 420px;
+}
+
+.profile-form select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* Form Styles */
+.profile-form input,
+.profile-form textarea,
+.profile-form select {
+  width: 95%;
+  padding: 10px;
+  margin: 0 auto 15px auto;
+  display: block;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #333;
+}
+
+.profile-form input:focus,
+.profile-form textarea:focus,
+.profile-form select:focus {
+  outline: none;
+  border-color: #007bff;
+}
+
+.profile-form textarea {
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.profile-form button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 6px;
+  margin-right: 5px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+
+.profile-form button[type="submit"] {
+  width: 38%;
+  margin-left: 10%;
+  border: 1px solid black;
+  background-color: #007bff;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.profile-form button[type="button"] {
+  width: 38%;
+  border: 1px solid black;
+  background-color: #6c757d;
+  color: white;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.profile-form button:hover {
+  opacity: 0.9;
+}
+
+/* Profile Preview Card */ 
+.profile-card {
+  width: 420px;
+  height: auto;
+  align-self: center;
+  transition: transform 0.3s ease,
+}
+
+.profile-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.18);
+}
+
+.profile-card p {
+  margin: 8px 0;
+}
+
+.select-placeholder {
+  color: #656565;
+}
+
+.profile-form select option {
+  color: #000;
+}
+
+/* Remove browser autofill background */
+.profile-form input:-webkit-autofill,
+.profile-form input:-webkit-autofill:hover,
+.profile-form input:-webkit-autofill:focus,
+.profile-form textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #333 !important;
+}
+
+.profile-preview {
+  width: 100%;
+}
+
+.preview-title {
+  text-align: center;
+  margin-bottom: 20px;
+  font-weight: 600;
+  color: #333;
+  position: relative;
+}
+
+.preview-title::after {
+  content: "";
+  width: 15%;
+  height: 2px;
+  background-color: #007bff;
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+}
+
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.label {
+  font-weight: 500;
+  color: #555;
+}
+
+.value {
+  color: #007bff;
+  font-weight: 500;
+  text-align: right;
+}
+
+.preview-bio {
+  margin-top: 15px;
+}
+
+.bio-text {
+  margin-top: 6px;
+  color: #444;
+  line-height: 1.5;
+}
+
+/* TABLET Responsive */
+@media (max-width: 900px) {
+
+  .main-layout {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .profile-form,
+  .profile-card {
+    width: 100%;
+    max-width: 500px;
+  }
+}
+
+/* MOBILE Responsive */
+@media (max-width: 600px) {
+  .main-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .app-container {
+    padding: 15px;
+  }
+
+  .profile-form,
+  .profile-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 15px;
+  }
+
+  .profile-form input,
+  .profile-form textarea,
+  .profile-form select {
+    width: 100%;
+    font-size: 14px;
+  }
+
+  .profile-form button {
+    width: 48%;
+    margin: 8px 0;
+  }
+
+  .profile-form button[type="submit"] {
+    margin-right: 4%;
+  }
+
+  .profile-form button[type="button"] {
+    margin-left: 0;
+  }
+
+  .preview-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .value {
+    text-align: left;
+    margin-top: 4px;
+  }
+
+  .form-title,
+  .preview-title {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .app-container {
+    padding: 30px;
+  }
+
+  .profile-form,
+  .profile-card {
+    max-width: 100%;
   }
 }

@@ -1,23 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import ProfileForm from "./components/ProfileForm";
+import ProfileCard from "./components/ProfileCard";
+import "./App.css";
 
 function App() {
+  const [profileData, setProfileData] = useState(null);
+
+  const handleProfileSubmit = (data) => {
+    setProfileData(data);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="app-container">
+
+      <div className="main-layout">
+        <div className="card profile-form">
+          <ProfileForm onSubmitProfile={handleProfileSubmit} />
+        </div>
+
+        {profileData && (
+          <div className="card profile-card">
+            <ProfileCard data={profileData} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
